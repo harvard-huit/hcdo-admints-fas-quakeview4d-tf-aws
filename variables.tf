@@ -146,7 +146,7 @@ variable "iam_instance_profile_name" {
 variable "app_port" {
   description = "Port the application listens on behind the ALB."
   type        = number
-  default     = 80
+  default     = 443
 }
 
 variable "ingress_rules_ec2" {

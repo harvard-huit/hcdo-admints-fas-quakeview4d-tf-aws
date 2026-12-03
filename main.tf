@@ -204,9 +204,9 @@ module "alb" {
 
   target_groups = {
     instance = {
-      name                              = "${module.constants.resource_prefix}-alb-tg"
-      protocol                          = "HTTP"
-      port                              = var.app_port
+      name                              = "${module.constants.resource_prefix}-ssl-tg"
+      protocol                          = "HTTPS"
+      port                              = 443
       target_type                       = "instance"
       deregistration_delay              = 10
       load_balancing_cross_zone_enabled = true

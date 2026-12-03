@@ -35,10 +35,10 @@ ec2_keypair               = "quakeview4d-prod-key"
 iam_instance_profile_name = "quakeview4d-prod-ec2-role"
 
 domain_name     = "quakeview4d.fas.cloud.huit.harvard.edu"
-certificate_arn = "arn:aws:acm:us-east-1:726016721108:certificate/719f9d3b-1010-4af9-9657-1e12f4299ee1" 
+certificate_arn = "arn:aws:acm:us-east-1:726016721108:certificate/83af4c27-b2e0-4abd-bb73-2d0b2649a903" 
 alb_log_bucket  = "fas-prod-standard-elb-logs"
 
-app_port = 80
+app_port = 443
 
 ingress_rules_ec2 = {
   "ssh_socdbadmin" = {
