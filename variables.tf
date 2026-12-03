@@ -115,14 +115,64 @@ variable "terraform_state_bucket" {
 }
 
 
-# ------------------------------------------------------------------------------------------------------------------------------------------
-# Add infrastructure tier variables
-# The Reference Architecture can be found here: https://github.com/harvard-huit/hcdo-cto-reference-architecture-app-tf-aws
-#-------------------------------------------------------------------------------------------------------------------------------------------
-
-# ------------------------------------------------------------------
+# ------------------------------------------------------------------------------
 # Application Specific Variables
-# -----------------------------------------------------------------------------
+# ------------------------------------------------------------------------------
 
+variable "instance_size" {
+  description = "EC2 instance type."
+  type        = string
+  default     = "t3.xlarge"
+}
 
+variable "root_volume_size" {
+  description = "Root EBS volume size in GB."
+  type        = number
+  default     = 50
+}
 
+variable "ec2_keypair" {
+  description = "The name of the EC2 key pair to be used for SSH access."
+  type        = string
+  default     = null
+}
+
+variable "iam_instance_profile_name" {
+  description = "The name of the IAM instance profile to associate with the EC2 instance."
+  type        = string
+  default     = null
+}
+
+variable "app_port" {
+  description = "Port the application listens on behind the ALB."
+  type        = number
+  default     = 80
+}
+
+variable "ingress_rules_ec2" {
+  description = "Extra ingress rules for the EC2 security group (e.g. SSH). ALB -> app_port is always added."
+  type = map(object({
+    from_port                    = number
+    to_port                      = number
+    ip_protocol                  = string
+    cidr_ipv4                    = optional(string)
+    referenced_security_group_id = optional(string)
+    description                  = string
+  }))
+  default = {}
+}
+
+variable "domain_name" {
+  description = "Public FQDN served by the ALB."
+  type        = string
+}
+
+variable "certificate_arn" {
+  description = "ACM certificate ARN (us-east-1) covering domain_name, for the HTTPS listener."
+  type        = string
+}
+
+variable "alb_log_bucket" {
+  description = "S3 bucket for ALB access logs."
+  type        = string
+}

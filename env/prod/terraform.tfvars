@@ -7,29 +7,73 @@ product_name              = "quakeview4d"
 product_name_short        = "quakeview4d"
 product_environment       = "production"
 product_environment_short = "prod"
-product_asset_id          = "-1"
+product_asset_id          = 12574
 product_context           = "standard"
 product_criticality       = "Important"
-product_data_class        = "nonlevel4"
+product_data_class        = "nonlevel4" 
 product_hosted_by         = "DevOps-APT3"
 
 # Only used for IAM Generator Module and tagging resources.
-product_app_repo          = "harvard-huit/hcdo-admints-fas-quakeview4d-tf-aws"
-route53_hosted_zone_id    = "examplehostedzoneid1234"
+product_app_repo       = "harvard-huit/hcdo-admints-fas-quakeview4d-tf-aws"
+route53_hosted_zone_id = "Z3JNWCJMDIMUN4"
 
 # Supported AWS Modules for IAM Role generation: ec2, kms, rds, route53, sg, loadbalancer
-# Example: modules = ["ec2", "rds", "kms"]
-modules                   = []
+modules = ["ec2", "sg", "loadbalancer"]
 
 terraform_state_bucket = "fas-prod-standard-terraform-state-bucket"
 
 shared_values_prefix = "SharedValues-fasgeneral-prod"
 
+# ------------------------------------------------------------------------------
+# Application Specific Values
+# ------------------------------------------------------------------------------
 
+instance_size    = "t3.xlarge"
+root_volume_size = 50
 
+ec2_keypair               = "quakeview4d-prod-key"
+iam_instance_profile_name = "quakeview4d-prod-ec2-role"
 
-# ------------------------------------------------------------------------------------------------------------------------------------------
-# Add infrastructure tier variables
-# The Reference Architecture can be found here: https://github.com/harvard-huit/hcdo-cto-reference-architecture-app-tf-aws
-#-------------------------------------------------------------------------------------------------------------------------------------------
+domain_name     = "quakeview4d.fas.cloud.huit.harvard.edu"
+certificate_arn = "arn:aws:acm:us-east-1:726016721108:certificate/719f9d3b-1010-4af9-9657-1e12f4299ee1" 
+alb_log_bucket  = "fas-prod-standard-elb-logs"
 
+app_port = 80
+
+ingress_rules_ec2 = {
+  "ssh_socdbadmin" = {
+    from_port   = 22
+    to_port     = 22
+    ip_protocol = "tcp"
+    cidr_ipv4   = "10.11.134.0/24"
+    description = "Allow SSH from internal"
+  }
+  "ssh_gencom3" = {
+    from_port   = 22
+    to_port     = 22
+    ip_protocol = "tcp"
+    cidr_ipv4   = "10.1.4.0/22"
+    description = "Allow SSH from internal"
+  }
+  "ssh_gencom4" = {
+    from_port   = 22
+    to_port     = 22
+    ip_protocol = "tcp"
+    cidr_ipv4   = "10.1.16.0/22"
+    description = "Allow SSH from internal"
+  }
+  "ssh_gencom1" = {
+    from_port   = 22
+    to_port     = 22
+    ip_protocol = "tcp"
+    cidr_ipv4   = "10.15.0.0/19"
+    description = "Allow SSH from internal"
+  }
+  "ssh_gencom2" = {
+    from_port   = 22
+    to_port     = 22
+    ip_protocol = "tcp"
+    cidr_ipv4   = "10.15.128.0/19"
+    description = "Allow SSH from internal"
+  } 
+}
