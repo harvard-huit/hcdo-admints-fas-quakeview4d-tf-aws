@@ -58,7 +58,7 @@ variable "product_hosted_by" {
   validation {
     condition     = contains(["DevOps-APT12", "DevOps-APT3", "DevOps-APT4", "DevOps-APT4-OT", "DevOps-APT5", "DevOps-APT6", "DevOps-APT7", "DevOps-APT8", "Not-Defined"], var.product_hosted_by)
     error_message = "Produce hosted_by value must be on of the following values: 'DevOps-APT12', 'DevOps-APT3', 'DevOps-APT4', 'DevOps-APT4-OT', 'DevOps-APT5', 'DevOps-APT6', 'DevOps-APT6', 'DevOps-APT6', 'Not-Defined'"
-  }
+  } 
 }
 
 variable "product_criticality" {
@@ -78,7 +78,7 @@ variable "product_data_class" {
   validation {
     condition     = contains(["level4", "nonlevel4"], var.product_data_class)
     error_message = "Product data_class must be on of the following values: 'level4' or 'nonlevel4'"
-  }
+}
 }
 variable "tier" {
   description = "The application tier being deployed, e.g. app, db, lb_pub, or lb_priv."
@@ -94,6 +94,7 @@ variable "tier" {
 variable "product_app_repo" {
   description = "GitHUB Repo for trust policy generation"
   type        = string
+  default     = "not-defined"
 }
 
 variable "modules" {
@@ -105,4 +106,23 @@ variable "modules" {
 variable "route53_hosted_zone_id" {
   description = "Route53 Hosted Zone ID for Route53"
   type        = string
+  default     = ""
 }
+
+variable "terraform_state_bucket" {
+  description = "(Required) The S3 Bucket where Terraform states are stored for the account."
+  type        = string
+}
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------------
+# Add infrastructure tier variables
+# The Reference Architecture can be found here: https://github.com/harvard-huit/hcdo-cto-reference-architecture-app-tf-aws
+#-------------------------------------------------------------------------------------------------------------------------------------------
+
+# ------------------------------------------------------------------
+# Application Specific Variables
+# -----------------------------------------------------------------------------
+
+
+
