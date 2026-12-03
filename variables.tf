@@ -58,7 +58,7 @@ variable "product_hosted_by" {
   validation {
     condition     = contains(["DevOps-APT12", "DevOps-APT3", "DevOps-APT4", "DevOps-APT4-OT", "DevOps-APT5", "DevOps-APT6", "DevOps-APT7", "DevOps-APT8", "Not-Defined"], var.product_hosted_by)
     error_message = "Produce hosted_by value must be on of the following values: 'DevOps-APT12', 'DevOps-APT3', 'DevOps-APT4', 'DevOps-APT4-OT', 'DevOps-APT5', 'DevOps-APT6', 'DevOps-APT6', 'DevOps-APT6', 'Not-Defined'"
-  }
+  } 
 }
 
 variable "product_criticality" {
@@ -78,7 +78,7 @@ variable "product_data_class" {
   validation {
     condition     = contains(["level4", "nonlevel4"], var.product_data_class)
     error_message = "Product data_class must be on of the following values: 'level4' or 'nonlevel4'"
-  }
+}
 }
 variable "tier" {
   description = "The application tier being deployed, e.g. app, db, lb_pub, or lb_priv."
@@ -94,6 +94,7 @@ variable "tier" {
 variable "product_app_repo" {
   description = "GitHUB Repo for trust policy generation"
   type        = string
+  default     = "not-defined"
 }
 
 variable "modules" {
@@ -104,5 +105,74 @@ variable "modules" {
 
 variable "route53_hosted_zone_id" {
   description = "Route53 Hosted Zone ID for Route53"
+  type        = string
+  default     = ""
+}
+
+variable "terraform_state_bucket" {
+  description = "(Required) The S3 Bucket where Terraform states are stored for the account."
+  type        = string
+}
+
+
+# ------------------------------------------------------------------------------
+# Application Specific Variables
+# ------------------------------------------------------------------------------
+
+variable "instance_size" {
+  description = "EC2 instance type."
+  type        = string
+  default     = "t3.xlarge"
+}
+
+variable "root_volume_size" {
+  description = "Root EBS volume size in GB."
+  type        = number
+  default     = 50
+}
+
+variable "ec2_keypair" {
+  description = "The name of the EC2 key pair to be used for SSH access."
+  type        = string
+  default     = null
+}
+
+variable "iam_instance_profile_name" {
+  description = "The name of the IAM instance profile to associate with the EC2 instance."
+  type        = string
+  default     = null
+}
+
+variable "app_port" {
+  description = "Port the application listens on behind the ALB."
+  type        = number
+  default     = 443
+}
+
+variable "ingress_rules_ec2" {
+  description = "Extra ingress rules for the EC2 security group (e.g. SSH). ALB -> app_port is always added."
+  type = map(object({
+    from_port                    = number
+    to_port                      = number
+    ip_protocol                  = string
+    cidr_ipv4                    = optional(string)
+    referenced_security_group_id = optional(string)
+    description                  = string
+  }))
+  default = {}
+}
+
+variable "domain_name" {
+  description = "Public FQDN served by the ALB."
+  type        = string
+}
+
+variable "certificate_arn" {
+  description = "ACM certificate ARN (us-east-1) covering domain_name, for the HTTPS listener."
+  type        = string
+}
+
+variable "alb_log_bucket" {
+  description = "S3 bucket for ALB access logs."
   type        = string
 }
