@@ -1,0 +1,27 @@
+The IAM role has been created with policies attached. Submit a request with the following information for a trust policy to be attached for GitHub Actions.
+
+Account ID: ${account_id}
+Product Name: ${product_name}
+Product Environment: ${product_environment}
+IAM Role ARN: ${iam_role_arn}
+
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "Federated": "arn:aws:iam::${account_id}:oidc-provider/token.actions.githubusercontent.com/harvard-university"
+            },
+            "Action": "sts:AssumeRoleWithWebIdentity",
+            "Condition": {
+                "StringEquals": {
+                    "token.actions.githubusercontent.com/harvard-university:aud": "sts.amazonaws.com"
+                },
+                "StringLike": {
+                    "token.actions.githubusercontent.com/harvard-university:sub": "repo:${product_app_repo}:*"
+                }
+            }
+        }
+    ]
+}
